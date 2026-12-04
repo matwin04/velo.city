@@ -1,0 +1,29 @@
+{{> head}}
+{{> navbar}}
+<section class="section">
+  <div class="columns is-centered">
+    <div class="column is-5-tablet is-4-desktop">
+      <form class="box" data-api="/api/login" data-redirect="/profile/:username">
+        <h1 class="title">Log in</h1>
+        <div class="notification is-hidden"></div>
+        <div class="field">
+          <label class="label" for="email">Email</label>
+          <div class="control has-icons-left">
+            <input class="input" type="email" id="email" name="email" required autocomplete="email" />
+            <span class="icon is-left"><i class="mdi mdi-email"></i></span>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="password">Password</label>
+          <div class="control has-icons-left">
+            <input class="input" type="password" id="password" name="password" required autocomplete="current-password" />
+            <span class="icon is-left"><i class="mdi mdi-lock"></i></span>
+          </div>
+        </div>
+        <button class="button is-success is-fullwidth" type="submit">Log in</button>
+        <p class="has-text-centered mt-4">New here? <a href="/signup">Create an account</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+{{> foot}}
