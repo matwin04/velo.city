@@ -21,6 +21,51 @@ async function setupDB() {
                 metro_code TEXT
         )
         `;
+        await sql`
+            CREATE TABLE IF NOT EXISTS users (
+                id SERIAL PRIMARY KEY,
+                username TEXT UNIQUE NOT NULL,
+                email TEXT UNIQUE NOT NULL,
+                password_hash TEXT NOT NULL,
+                created_at TIMESTAMPTZ DEFAULT now()
+            )
+        `;
+        await sql`
+            CREATE TABLE IF NOT EXISTS links (
+                id SERIAL PRIMARY KEY,
+                title TEXT NOT NULL,
+                url TEXT NOT NULL,
+                icon TEXT,
+                created_at TIMESTAMPTZ DEFAULT now()
+            )
+        `;
+        await sql`
+            CREATE TABLE IF NOT EXISTS articles (
+                id SERIAL PRIMARY KEY,
+                title TEXT NOT NULL,
+                url TEXT NOT NULL,
+                icon TEXT,
+                publisher TEXT,
+                created_at TIMESTAMPTZ DEFAULT now()
+            )
+        `;
+        await sql`
+            CREATE TABLE IF NOT EXISTS chatposts (
+                id SERIAL PRIMARY KEY,
+                user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+                content TEXT NOT NULL,
+                created_at TIMESTAMPTZ DEFAULT now()
+            )
+        `;
+        await sql`
+            CREATE TABLE IF NOT EXISTS contact_messages (
+                id SERIAL PRIMARY KEY,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                message TEXT NOT NULL,
+                created_at TIMESTAMPTZ DEFAULT now()
+            )
+        `;
         console.log("Database ready");
     } catch (err) {
         console.error(err);

@@ -1,0 +1,33 @@
+<nav class="navbar is-success" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a class="navbar-item has-text-weight-bold" href="/">
+      <span class="icon"><i class="mdi mdi-bike"></i></span>&nbsp;VeloCity
+    </a>
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="mainNav">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div id="mainNav" class="navbar-menu">
+    <div class="navbar-start">
+      <a class="navbar-item" href="/">Map</a>
+      <a class="navbar-item" href="/news">News</a>
+      <a class="navbar-item" href="/chat">Chat</a>
+      <a class="navbar-item" href="/contact">Contact</a>
+    </div>
+    <div class="navbar-end">
+      <div class="navbar-item">
+        <div class="buttons">
+          {{#if user}}
+            <a class="button is-light" href="/profile/{{user.username}}">
+              <span class="icon"><i class="mdi mdi-account"></i></span><span>{{user.username}}</span>
+            </a>
+            <a class="button is-success is-dark" href="/logout">Log out</a>
+          {{else}}
+            <a class="button is-light" href="/signup"><strong>Sign up</strong></a>
+            <a class="button is-success is-dark" href="/login">Log in</a>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

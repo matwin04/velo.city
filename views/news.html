@@ -1,0 +1,58 @@
+{{> head}}
+{{> navbar}}
+<section class="section">
+  <div class="container">
+    <div class="columns">
+      <div class="column is-8">
+        <h1 class="title">News</h1>
+        {{#each articles}}
+          <article class="media box">
+            {{#if icon}}<figure class="media-left"><p class="image is-48x48"><img src="{{icon}}" alt="" /></p></figure>{{/if}}
+            <div class="media-content">
+              <p class="title is-5"><a href="{{url}}" target="_blank" rel="noopener">{{title}}</a></p>
+              <p class="subtitle is-7 has-text-grey">{{#if publisher}}{{publisher}} · {{/if}}{{posted}}</p>
+            </div>
+          </article>
+        {{else}}
+          <p class="has-text-grey">No articles yet.</p>
+        {{/each}}
+        {{#if user}}
+          <form class="box mt-5" data-api="/api/articles" data-redirect="/news">
+            <h2 class="title is-5">Add an article</h2>
+            <div class="notification is-hidden"></div>
+            <div class="field"><label class="label">Title</label><div class="control"><input class="input" name="title" required /></div></div>
+            <div class="field"><label class="label">URL</label><div class="control"><input class="input" type="url" name="url" required /></div></div>
+            <div class="field is-grouped">
+              <div class="control is-expanded"><label class="label">Publisher</label><input class="input" name="publisher" /></div>
+              <div class="control is-expanded"><label class="label">Icon URL</label><input class="input" type="url" name="icon" /></div>
+            </div>
+            <button class="button is-success" type="submit">Add article</button>
+          </form>
+        {{/if}}
+      </div>
+      <div class="column is-4">
+        <nav class="panel is-success">
+          <p class="panel-heading">Links</p>
+          {{#each links}}
+            <a class="panel-block" href="{{url}}" target="_blank" rel="noopener">
+              <span class="panel-icon"><i class="mdi {{#if icon}}{{icon}}{{else}}mdi-link{{/if}}"></i></span>{{title}}
+            </a>
+          {{else}}
+            <div class="panel-block has-text-grey">No links yet.</div>
+          {{/each}}
+        </nav>
+        {{#if user}}
+          <form class="box" data-api="/api/links" data-redirect="/news">
+            <h2 class="title is-6">Add a link</h2>
+            <div class="notification is-hidden"></div>
+            <div class="field"><div class="control"><input class="input is-small" name="title" placeholder="Title" required /></div></div>
+            <div class="field"><div class="control"><input class="input is-small" type="url" name="url" placeholder="https://…" required /></div></div>
+            <div class="field"><div class="control"><input class="input is-small" name="icon" placeholder="Icon, e.g. mdi-bike" /></div></div>
+            <button class="button is-success is-small" type="submit">Add link</button>
+          </form>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</section>
+{{> foot}}

@@ -1,0 +1,17 @@
+{{> head}}
+{{> navbar}}
+<section class="section">
+  <div class="columns is-centered">
+    <div class="column is-6-tablet is-5-desktop">
+      <form class="box" data-api="/api/contact">
+        <h1 class="title">Contact us</h1>
+        <div class="notification is-hidden"></div>
+        <div class="field"><label class="label" for="name">Name</label><div class="control"><input class="input" id="name" name="name" required /></div></div>
+        <div class="field"><label class="label" for="cemail">Email</label><div class="control"><input class="input" type="email" id="cemail" name="email" required /></div></div>
+        <div class="field"><label class="label" for="message">Message</label><div class="control"><textarea class="textarea" id="message" name="message" rows="5" required maxlength="5000"></textarea></div></div>
+        <button class="button is-success" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+{{> foot}}

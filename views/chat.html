@@ -1,0 +1,32 @@
+{{> head}}
+{{> navbar}}
+<section class="section">
+  <div class="container is-max-tablet">
+    <h1 class="title">Chat</h1>
+    {{#if user}}
+      <form class="box" data-api="/api/chat" data-redirect="/chat">
+        <div class="notification is-hidden"></div>
+        <div class="field">
+          <div class="control">
+            <textarea class="textarea" name="content" rows="3" maxlength="1000" required placeholder="Say something about your ride…"></textarea>
+          </div>
+        </div>
+        <button class="button is-success" type="submit">Post</button>
+      </form>
+    {{else}}
+      <div class="notification is-info is-light"><a href="/login">Log in</a> to join the chat.</div>
+    {{/if}}
+    {{#each posts}}
+      <article class="media box">
+        <div class="media-left"><span class="icon has-text-success"><i class="mdi mdi-account-circle mdi-24px"></i></span></div>
+        <div class="media-content">
+          <p><a href="/profile/{{username}}"><strong>{{username}}</strong></a> <small class="has-text-grey"><a class="has-text-grey" href="/chat/{{id}}">{{posted}}</a></small></p>
+          <p>{{content}}</p>
+        </div>
+      </article>
+    {{else}}
+      <p class="has-text-grey">No posts yet.</p>
+    {{/each}}
+  </div>
+</section>
+{{> foot}}
